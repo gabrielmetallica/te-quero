@@ -143,7 +143,9 @@ document.querySelectorAll(".next").forEach(function(b){ b.addEventListener("clic
 
 function wa(id, text){
   var a = document.getElementById(id);
-  if (WHATSAPP) { a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); a.hidden = false; }
+  var num = String(WHATSAPP).replace(/\D/g, "");
+  if (num && num.length <= 11) num = "55" + num;
+  if (num) { a.href = "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodeURIComponent(text); a.hidden = false; }
 }
 wa("wa1", "Sim! 🌹");
 wa("wa2", "Li tudo com carinho. Posso conversar com você?");
